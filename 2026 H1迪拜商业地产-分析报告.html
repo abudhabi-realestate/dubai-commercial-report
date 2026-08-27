@@ -166,6 +166,38 @@
     ul.clean { margin: 0; padding: 0 0 0 18px; }
     ul.clean li { margin: 0 0 8px; }
     .small { font-size: 13px; color: var(--muted); }
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 14px;
+      font-size: 12px; color: var(--muted); margin: 0 0 12px;
+    }
+    .swatch {
+      display: inline-block; width: 10px; height: 10px;
+      margin-right: 6px; vertical-align: -1px;
+    }
+    .month-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin: 4px 0 8px;
+    }
+    .month-cell { text-align: center; font-size: 12px; color: var(--muted); }
+    .pair {
+      height: 150px;
+      display: flex; align-items: flex-end; justify-content: center; gap: 4px;
+    }
+    .pair i {
+      display: block; width: 16px;
+      background: #c5bba8;
+      font-style: normal;
+    }
+    .pair i.now { background: var(--navy); }
+    .pipe {
+      display: grid;
+      grid-template-columns: 52px 1fr 88px;
+      gap: 10px; align-items: center;
+      font-size: 13px; margin: 7px 0;
+    }
+    .pipe .track { height: 12px; }
     footer {
       margin-top: 56px; padding-top: 18px;
       border-top: 1px solid var(--line);
@@ -208,6 +240,7 @@
         <li><a href="#verdict">结论</a></li>
         <li><a href="#glance">总览</a></li>
         <li><a href="#office">办公</a></li>
+        <li><a href="#pipeline">供给</a></li>
         <li><a href="#retail">零售</a></li>
         <li><a href="#wh">仓储</a></li>
         <li><a href="#geo">地缘与宏观</a></li>
@@ -257,7 +290,8 @@
         <div class="idx">04</div>
         <div>
           <strong>地缘冲击降温了节奏，没有打断趋势。</strong>
-          2 月 28 日冲突后 Q2 全市商业销售额环比 -36%，但 H1 办公/零售销售额仍各自同比翻倍以上。
+          办公成交在 3 月和 5 月两次塌量（266 / 244 笔），4 月被高价期房拉回。
+          Q2 全市均价却走平在 2,199 AED/ft²，并没有跟成交量一起掉。
           阿联酋 Q1 GDP 仍增 3%，非油经济 +4.8%。
         </div>
       </div>
@@ -342,7 +376,7 @@
       <div class="grid-2">
         <div class="card">
           <h3>量价不同步，说明结构变了</h3>
-          <p>办公量只增 38%，金额却翻了近 3 倍；均价从 1,727 拉到 3,202。这不是同一批资产普涨，而是成交重心从二手旧库存切到高价期房 Grade A。</p>
+          <p>办公量只增 38%，金额却翻了近 3 倍；单笔均额从 286 万拉到 615 万（+115%）。这不是同一批资产普涨，而是成交重心从二手旧库存切到高价期房 Grade A。</p>
         </div>
         <div class="card">
           <h3>零售均价已经超过办公</h3>
@@ -372,40 +406,115 @@
           <div class="chg up">▲ 110% AED/ft²</div>
         </div>
         <div class="kpi">
-          <div class="label">期房占办公金额</div>
-          <div class="val">83.3%</div>
-          <div class="chg">量占比 66.2%</div>
+          <div class="label">单笔均额</div>
+          <div class="val">615 万</div>
+          <div class="chg up">▲ 115% · 去年 286 万</div>
         </div>
       </div>
 
       <p>
-        期房办公金额超过 130 亿迪拉姆，比 2019–2025 全部期房办公成交加总还高。
+        期房办公金额超过 130 亿迪拉姆，占办公销售金额的 83.3%，比 2019–2025 全部期房办公成交加总还高。
+        单笔均额从 286 万拉到 615 万（+115%）——量增 38%，额增近 2 倍，说明多出来的不是更多小户，而是更高价的票。
         二手量腰斩，但二手价格仍在涨——这是典型的“愿意卖的人不卖、愿意买的人去抢新盘”。
       </p>
 
-      <div class="split">
-        <div>
-          <h3>成交地点：旧核心 + 新走廊并行</h3>
-          <div class="bars">
-            <div class="bar-row"><span>Business Bay</span><div class="track"><div class="fill" style="width:100%"></div></div><span>814 笔</span></div>
-            <div class="bar-row"><span>Al Sufouh 1</span><div class="track"><div class="fill" style="width:61%"></div></div><span>498 笔</span></div>
-            <div class="bar-row"><span>JLT</span><div class="track"><div class="fill" style="width:41%"></div></div><span>333 笔</span></div>
-            <div class="bar-row"><span>Maritime City</span><div class="track"><div class="fill" style="width:11%"></div></div><span>88 笔</span></div>
-            <div class="bar-row"><span>Barsha Heights</span><div class="track"><div class="fill" style="width:10%"></div></div><span>82 笔</span></div>
+      <h3>月度节奏：1–2 月放量，3 月和 5 月塌，4 月被大单救回来</h3>
+      <p>
+        去年上半年办公成交几乎一条平线（每月 273–326 笔、约 8–10 亿）。
+        今年 1 月 679 笔 / 33 亿、2 月 621 笔 / 34 亿，然后 3 月掉到 266 笔 / 16 亿。
+        4 月金额重新回到 33 亿，但笔数只有 428——更少的交易、同样量级的钱，对应的正是 4 月期房占比冲到全年峰值 75%。
+        5 月笔数是上半年最低（244），6 月金额也只有 17 亿。
+        冲突打断的是节奏，不是价格带：每个月的成交额仍高于去年同期。
+      </p>
+      <div class="legend">
+        <span><i class="swatch" style="background:#c5bba8"></i>H1 2025</span>
+        <span><i class="swatch" style="background:#152033"></i>H1 2026</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>办公成交笔数</h3>
+          <div class="month-grid">
+            <div class="month-cell"><div class="pair"><i style="height:40%"></i><i class="now" style="height:100%"></i></div>1月<br>273 / 679</div>
+            <div class="month-cell"><div class="pair"><i style="height:47%"></i><i class="now" style="height:91%"></i></div>2月<br>317 / 621</div>
+            <div class="month-cell"><div class="pair"><i style="height:45%"></i><i class="now" style="height:39%"></i></div>3月<br>305 / 266</div>
+            <div class="month-cell"><div class="pair"><i style="height:47%"></i><i class="now" style="height:63%"></i></div>4月<br>318 / 428</div>
+            <div class="month-cell"><div class="pair"><i style="height:48%"></i><i class="now" style="height:36%"></i></div>5月<br>325 / 244</div>
+            <div class="month-cell"><div class="pair"><i style="height:48%"></i><i class="now" style="height:49%"></i></div>6月<br>326 / 334</div>
           </div>
-          <p class="small" style="margin-top:12px">期房单元集中在 Al Sufouh（495）、Business Bay（480）、Maritime City（87）、Trade Center（76）、Meydan Horizon（70）。</p>
         </div>
         <div class="card">
-          <h3>全市均价会骗人</h3>
-          <p>3,202 AED/ft² 把 Business Bay / DIFC / Downtown 和 Deira、Bur Dubai 搅在一起。必须拆子市场：</p>
-          <ul class="clean">
-            <li>Business Bay 期房 5,025（+61.8%）</li>
-            <li>JLT 期房 3,293（+171%，含新盘重定价）</li>
-            <li>Trade Center 1 新进图 5,147</li>
-            <li>SZR / Trade Center 2 因永久产权转换 4,902</li>
-            <li>Downtown 二手 5,302（+6.4%，无新期房）</li>
-          </ul>
+          <h3>办公成交金额（亿 AED）</h3>
+          <div class="month-grid">
+            <div class="month-cell"><div class="pair"><i style="height:24%"></i><i class="now" style="height:97%"></i></div>1月<br>8 / 33</div>
+            <div class="month-cell"><div class="pair"><i style="height:26%"></i><i class="now" style="height:100%"></i></div>2月<br>9 / 34</div>
+            <div class="month-cell"><div class="pair"><i style="height:29%"></i><i class="now" style="height:47%"></i></div>3月<br>10 / 16</div>
+            <div class="month-cell"><div class="pair"><i style="height:24%"></i><i class="now" style="height:97%"></i></div>4月<br>8 / 33</div>
+            <div class="month-cell"><div class="pair"><i style="height:29%"></i><i class="now" style="height:74%"></i></div>5月<br>10 / 25</div>
+            <div class="month-cell"><div class="pair"><i style="height:26%"></i><i class="now" style="height:50%"></i></div>6月<br>9 / 17</div>
+          </div>
         </div>
+      </div>
+
+      <h3>期房不是“渐渐变多”，是每个月都占过半</h3>
+      <p>
+        2025 年同期，期房办公只占每月成交的 5%–26%，现房才是主体。
+        2026 年这个结构翻过来：期房每月占 57%–75%，4 月见顶 75%。
+        跳得最猛的是 5 月（6% → 71%）和 6 月（5% → 67%）。现房成交从 3 月起明显低于 1–2 月——能马上入住的库存，并没有分享这轮狂欢。
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>月份</th>
+            <th class="r">2025 期房占比</th>
+            <th class="r">2026 期房占比</th>
+            <th class="r">变化</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1月</td><td class="r">7%</td><td class="r">61%</td><td class="r up">+54pt</td></tr>
+          <tr><td>2月</td><td class="r">20%</td><td class="r">57%</td><td class="r up">+37pt</td></tr>
+          <tr><td>3月</td><td class="r">26%</td><td class="r">68%</td><td class="r up">+42pt</td></tr>
+          <tr><td>4月</td><td class="r">25%</td><td class="r">75%</td><td class="r up">+50pt</td></tr>
+          <tr><td>5月</td><td class="r">6%</td><td class="r">71%</td><td class="r up">+65pt</td></tr>
+          <tr><td>6月</td><td class="r">5%</td><td class="r">67%</td><td class="r up">+62pt</td></tr>
+        </tbody>
+      </table>
+
+      <div class="split">
+        <div>
+          <h3>期房看新盘，现房看老区：两套市场</h3>
+          <p class="small">全市合计：Business Bay 814、Al Sufouh 1 498、JLT 333、Maritime City 88、Barsha Heights 82。</p>
+          <div class="bars">
+            <div class="bar-row"><span>Al Sufouh 1 期房</span><div class="track"><div class="fill" style="width:73%"></div></div><span>498 · 15 亿</span></div>
+            <div class="bar-row"><span>Business Bay 期房</span><div class="track"><div class="fill" style="width:100%"></div></div><span>476 · 68 亿</span></div>
+            <div class="bar-row"><span>Maritime City 期房</span><div class="track"><div class="fill" style="width:18%"></div></div><span>31 Above</span></div>
+            <div class="bar-row"><span>Trade Center 2 期房</span><div class="track"><div class="fill" style="width:16%"></div></div><span>票面最高</span></div>
+            <div class="bar-row"><span>Majan 期房</span><div class="track"><div class="fill" style="width:12%"></div></div><span>新走廊</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>现房仍集中在成熟商务区</h3>
+          <p>Business Bay 与 JLT 合计约占现房成交量的 73%、金额的 75%。Barsha Heights 和 Dubai Silicon Oasis 笔数接近，但金额明显更低——现房市场按支付能力分层，便宜库存也有成交，只是带不动均价。</p>
+          <p>期房则是项目驱动：Al Sufouh First 的量几乎就是 Danube 的 Shahrukhz；Business Bay 的 68 亿靠 HQ by Rove、Lumena、Enara、Lumena Alta 一串开盘；Maritime City 基本是 Beyond 的 31 Above；Trade Center Second 量不是最大，但单笔均额最高。</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>全市均价会骗人：成交均价 3,202 ≠ 时序均价 2,199</h3>
+        <p>H1 成交均价 3,202 AED/ft² 把 Business Bay / DIFC / Downtown 的高价期房和 Deira、Bur Dubai 搅在一起，且被新盘结构拉高。另一条全市销售均价时序在 2026 年 6 月是 <strong>2,199 AED/ft²</strong>：相对 2025 年 6 月的 1,832 涨了 20.1%，相对 2020 年 9 月低点 807 已经涨了约 172%。</p>
+        <p>更关键的是斜率：2026 Q1 均价涨了 7.3%（从 2025 年 12 月的 2,050 上来），Q2 几乎走平（3 月 2,199 → 6 月 2,199，环比 +0.02%）。量在塌、价在横——这是“活动降温、价格带还没破”的直接证据，也说明再用全年成交均价外推 H2 涨幅会高估。</p>
+        <table>
+          <thead>
+            <tr><th>时点</th><th class="r">全市销售均价 AED/ft²</th><th>读法</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2018 年 3 月</td><td class="r">966</td><td>上一轮高位附近</td></tr>
+            <tr><td>2020 年 9 月</td><td class="r">807</td><td>本轮低点</td></tr>
+            <tr><td>2025 年 6 月</td><td class="r">1,832</td><td>同比对照</td></tr>
+            <tr><td>2025 年 12 月</td><td class="r">2,050</td><td>进入 2026 前的台阶</td></tr>
+            <tr><td>2026 年 3 月 / 6 月</td><td class="r">2,199</td><td>Q2 走平，同比 +20.1%</td></tr>
+          </tbody>
+        </table>
       </div>
 
       <h3>子市场定价：已建成 Grade A vs 新晋走廊</h3>
@@ -418,7 +527,7 @@
           <tr><td>JLT</td><td>既有</td><td class="r">1,215</td><td class="r">3,293</td><td class="r up">+171.0%</td><td>新盘重定价，非同质普涨</td></tr>
           <tr><td>Barsha Heights</td><td>既有</td><td class="r">1,624</td><td class="r">2,237</td><td class="r up">+37.8%</td><td>次核心补涨</td></tr>
           <tr><td>JVC</td><td>既有</td><td class="r">1,175</td><td class="r">1,966</td><td class="r up">+67.3%</td><td>社区商务带</td></tr>
-          <tr><td>Motor City</td><td>既有</td><td class="r">1,814</td><td class="r">1,884</td><td class="r up">+3.9%</td><td>价格几乎走平</td></tr>
+          <tr><td>Motor City</td><td>既有</td><td class="r">1,814</td><td class="r">1,884</td><td class="r up">+3.9%</td><td>H1 走平；O1NE District 将引入新供给</td></tr>
           <tr><td>Trade Center 1</td><td>新兴</td><td class="r">—</td><td class="r">5,147</td><td class="r">新进图</td><td>进入顶级定价带</td></tr>
           <tr><td>Trade Center 2 (SZR)</td><td>新兴</td><td class="r">—</td><td class="r">4,902</td><td class="r">新进图</td><td>SZR 永久产权 + 改造</td></tr>
           <tr><td>Al Sufouh</td><td>新兴</td><td class="r">—</td><td class="r">4,279</td><td class="r">新进图</td><td>Danube Shahrukhz</td></tr>
@@ -440,14 +549,15 @@
       </p>
       <table>
         <thead>
-          <tr><th>项目</th><th>开发商</th><th>子市场</th></tr>
+          <tr><th>项目</th><th>开发商</th><th>子市场</th><th>角色</th></tr>
         </thead>
         <tbody>
-          <tr><td>Lumena</td><td>Omniyat</td><td>Business Bay</td></tr>
-          <tr><td>Lumena Alta</td><td>Omniyat</td><td>Business Bay</td></tr>
-          <tr><td>AHS Tower</td><td>AHS Properties</td><td>Sheikh Zayed Road</td></tr>
-          <tr><td>Shahrukhz</td><td>Danube</td><td>Al Sufouh</td></tr>
-          <tr><td>31 Above</td><td>Beyond</td><td>Dubai Maritime City</td></tr>
+          <tr><td>Lumena / Lumena Alta</td><td>Omniyat</td><td>Business Bay</td><td>金额主力之一</td></tr>
+          <tr><td>HQ by Rove</td><td>Rove</td><td>Business Bay</td><td>与 Lumena、Enara 共同撑起 68 亿</td></tr>
+          <tr><td>Enara</td><td>—</td><td>Business Bay</td><td>同批开盘</td></tr>
+          <tr><td>AHS Tower</td><td>AHS Properties</td><td>Sheikh Zayed Road</td><td>SZR 改造样本</td></tr>
+          <tr><td>Shahrukhz</td><td>Danube</td><td>Al Sufouh First</td><td>该区 498 笔 / 15 亿的主引擎</td></tr>
+          <tr><td>31 Above</td><td>Beyond</td><td>Dubai Maritime City</td><td>该区期房几乎由它贡献</td></tr>
         </tbody>
       </table>
       <p class="small">分析含义：H1 的“市场繁荣”高度依赖旗舰开盘，不是广泛的二手流动性。后续成交会跟着新盘节奏走，而不是跟着全市租户需求走。</p>
@@ -486,8 +596,73 @@
       </p>
       <div class="callout watch">
         <strong>投资含义：</strong>销售火热靠的是未来租金预期，不是当期扩租。
-        2026 全市办公新增供给仅约 190 万 ft²，短期租金仍有支撑；
+        2026 已交付办公约 10.5 万㎡，在建约 14.4 万㎡，短期租金仍有支撑；
         但若新签持续弱、大租户继续观望，资本化率会先于房价调整。
+      </div>
+    </section>
+
+    <section id="pipeline">
+      <h2>办公供给：紧缺是现在，墙在 2028 年之后</h2>
+      <p class="sub">2023–2025 几乎没货。2026 开始回暖，但真正的放量要到 2028–2030，而且会溢到传统商务区之外。</p>
+
+      <div class="kpis">
+        <div class="kpi">
+          <div class="label">2026 已交付</div>
+          <div class="val">10.5 万㎡</div>
+          <div class="chg">约 113 万 ft²</div>
+        </div>
+        <div class="kpi">
+          <div class="label">2026 在建</div>
+          <div class="val">14.4 万㎡</div>
+          <div class="chg">尚未形成即期供给</div>
+        </div>
+        <div class="kpi">
+          <div class="label">2027–2030 计划</div>
+          <div class="val">113 万㎡</div>
+          <div class="chg">约 1,216 万 ft²</div>
+        </div>
+        <div class="kpi">
+          <div class="label">其中 2028 及以后</div>
+          <div class="val">86%</div>
+          <div class="chg">近端仍然紧</div>
+        </div>
+      </div>
+
+      <p>
+        2023 年交付了 11.0 万㎡之后，2024 只交了 1.3 万㎡、2025 年 3.5 万㎡——这就是这轮租金和期房价能涨起来的库存背景。
+        2026 交付回到 10.5 万㎡，另有 14.4 万㎡在建，看起来像拐点，但 2027 计划也只有 15.6 万㎡。
+        真正的墙在后面：2028 年 28.5 万㎡、2029 年 29.7 万㎡、2030 年 39.4 万㎡。
+      </p>
+
+      <div class="legend">
+        <span><i class="swatch" style="background:#152033"></i>已交付 / 在建</span>
+        <span><i class="swatch" style="background:#9a7b3c"></i>计划交付</span>
+      </div>
+      <div class="card">
+        <div class="pipe"><span>2023</span><div class="track"><div class="fill" style="width:28%"></div></div><span>11.0 万㎡ 已交付</span></div>
+        <div class="pipe"><span>2024</span><div class="track"><div class="fill" style="width:3%"></div></div><span>1.3 万㎡ 已交付</span></div>
+        <div class="pipe"><span>2025</span><div class="track"><div class="fill" style="width:9%"></div></div><span>3.5 万㎡ 已交付</span></div>
+        <div class="pipe"><span>2026</span><div class="track"><div class="fill" style="width:27%"></div></div><span>10.5 万㎡ 已交付</span></div>
+        <div class="pipe"><span>2026 在建</span><div class="track"><div class="fill gold" style="width:37%"></div></div><span>14.4 万㎡</span></div>
+        <div class="pipe"><span>2027</span><div class="track"><div class="fill gold" style="width:40%"></div></div><span>15.6 万㎡ 计划</span></div>
+        <div class="pipe"><span>2028</span><div class="track"><div class="fill gold" style="width:72%"></div></div><span>28.5 万㎡ 计划</span></div>
+        <div class="pipe"><span>2029</span><div class="track"><div class="fill gold" style="width:75%"></div></div><span>29.7 万㎡ 计划</span></div>
+        <div class="pipe"><span>2030</span><div class="track"><div class="fill gold" style="width:100%"></div></div><span>39.4 万㎡ 计划</span></div>
+      </div>
+
+      <div class="grid-2" style="margin-top:18px">
+        <div class="card">
+          <h3>对 2026–2027 的含义</h3>
+          <p>近端供给仍然对不上 H1 已经卖掉的期房热情。DIFC 要等到 2030 后的 Zabeel；核心走廊（Business Bay、Trade Center、Al Sufouh）在 2027 年前没有明显减压阀。这支撑“继续涨租、继续给旗舰期房溢价”的基准情形。</p>
+        </div>
+        <div class="card">
+          <h3>新供给在往传统商务区外走</h3>
+          <p>已经公布的项目里，Downtown Jebel Ali 的 RAW District、Motor City 的 O1NE District（AVENEW 与 KORA）是在既有办公地图之外开新节点。Motor City 上半年期房价几乎走平（+3.9%），不等于以后没故事——只是故事还没写进均价。</p>
+        </div>
+      </div>
+      <div class="callout watch">
+        <strong>2028 年以后要换一副眼镜。</strong>
+        计划管线的 86% 堆在 2028–2030。如果租户新签到那时还没跟上，这批非核心新区会先以价换量，再回头压核心区的租金预期。H1 的期房买家，买的其实是 2028 前后的交房——时间上正好撞上这堵墙。
       </div>
     </section>
 
@@ -647,8 +822,8 @@
         <div class="card">
           <h3>可以量到的冲击</h3>
           <ul class="clean">
-            <li>Q2 全市商业销售额环比 -36% 至 242.5 亿</li>
-            <li>成交从 Q1 的 3,619 降到 Q2 的 2,840</li>
+            <li>办公成交 3 月 266 笔 / 16 亿，5 月再探底 244 笔；4 月金额回到 33 亿，靠的是期房大单（当月期房占比 75%）</li>
+            <li>Q2 全市商业销售额环比 -36% 至 242.5 亿，成交从 Q1 的 3,619 降到 2,840</li>
             <li>3 月上半月住宅成交约 -25%，观望峰值</li>
             <li>冲突中有机构把全年 GDP 从 +4.8% 改口到收缩情景</li>
           </ul>
@@ -734,7 +909,12 @@
       <div class="callout watch">
         <strong>6. 地缘路径仍是外生变量。</strong>
         可控降温支持当前韧性叙事；冲突拖延或外溢会继续拉长决策、打击旅游零售。
-        历史避风港经验有效，但不能当对冲工具。
+        历史避风港经验有效，但不能当对冲工具。月度数据已经显示：冲击会先打成交量，价格带可以暂时横住。
+      </div>
+      <div class="callout risk">
+        <strong>7. 2028 年供给墙，而且不在老地图上。</strong>
+        2027–2030 计划办公约 113 万㎡，86% 从 2028 年起交付，并溢出到 Jebel Ali、Motor City 等新节点。
+        H1 卖掉的高价期房，交房时间正好对上这批供给。若租户需求届时仍是“续约不扩租”，非核心盘会先受伤。
       </div>
     </section>
 
@@ -745,8 +925,8 @@
         <div class="card">
           <h3>大概率延续</h3>
           <ul class="clean">
-            <li><strong>Grade A 办公稀缺。</strong> 2026 全市新增仅约 190 万 ft²；DIFC 要等到 2030 后 Zabeel。Business Bay、DIFC、Trade Center、Al Sufouh 没有近端减压阀。</li>
-            <li><strong>期房仍会主导销售。</strong> 成交将继续跟踪旗舰开盘，而不是全市铺开。这是管道依赖型增长。</li>
+            <li><strong>Grade A 办公稀缺（近端）。</strong> 2026 已交付约 10.5 万㎡、2027 计划约 15.6 万㎡；DIFC 要等到 2030 后 Zabeel。Business Bay、Trade Center、Al Sufouh 没有近端减压阀。</li>
+            <li><strong>期房仍会主导销售。</strong> 2026 年每个月期房都占过半，4 月高达 75%。成交将继续跟踪旗舰开盘，而不是全市铺开。</li>
             <li><strong>仓储紧缺还有一段路。</strong> 2028 几乎无新开工。核心工业枢纽近零空置和涨租仍是基准情形。</li>
           </ul>
         </div>
@@ -754,8 +934,9 @@
           <h3>必须盯住</h3>
           <ul class="clean">
             <li><strong>租售分叉。</strong> 若新签继续弱、续租消化全部需求，租金增长可能见顶，并回头约束资本价值。</li>
-            <li><strong>冲突路径。</strong> 范围和持续时间决定国际租户是否把观望变成撤离或延期。</li>
-            <li><strong>利率。</strong> 3.65% 跟踪谨慎的美联储。任何超预期松或紧，都会直接打到杠杆期房买家。</li>
+            <li><strong>价格已经走平。</strong> 全市销售均价 Q2 停在 2,199 AED/ft²。量可以再被开盘拉起来，均价时序不见得跟涨。</li>
+            <li><strong>2028 供给墙。</strong> 计划管线 86% 在 2028–2030，且部分落在 Jebel Ali / Motor City。要看这些节点有没有真实租户，而不只是销售去化。</li>
+            <li><strong>冲突与利率。</strong> 范围、持续时间，以及 3.65% 基准是否松动，会直接打到杠杆期房买家和国际租户的决策速度。</li>
           </ul>
         </div>
       </div>
@@ -774,7 +955,7 @@
           <tr>
             <td>期房投资者</td>
             <td>供给确定、区位进入 Grade A 定价带、开发商执行力可验证的少数项目</td>
-            <td>把 H1 的 71.7% 集中度当成“市场广度”；忽略交房前租赁能否跟上</td>
+            <td>把开盘集中度当成市场广度；买在 2028 前后交房、且落在未验证新节点的产品</td>
           </tr>
           <tr>
             <td>零售买家</td>
@@ -799,7 +980,7 @@
         H1 2026 对迪拜办公和零售销售是真正的纪录半年，引擎是对供给不足的 Grade A 管道的期房押注——即便经历了一次看得见的地区冲突和一次被证伪的衰退预测。
         租赁是更冷静的镜像：租户续约不扩张，旅游零售谨慎，仓储不是最弱板块而是最缺货板块。
         合在一起：投资人对迪拜长周期的信念，目前仍快于租户对短周期的信心。
-        <strong>H2 要看的不是销售额能不能再创新高，而是这条缺口会收敛，还是被新盘继续拉开。</strong>
+        <strong>H2 要看的不是销售额能不能再创新高，而是：租售缺口会不会收、2,199 这道均价线会不会破、以及 2028 那堵供给墙有没有被提前交易进今天的期房价。</strong>
       </div>
     </section>
 
